@@ -1,0 +1,16 @@
+# --- Debugging Session 1: Handling Existing Folders ---
+Issue: My script failed with a FileExistsError when trying to create a category folder that already existed.
+
+Prompt: "I'm getting this error: 'FileExistsError: [Errno 17] File exists' when trying to create a directory with os.makedirs(). How do I make the script skip creating the folder if it's already there?"
+
+Kiro Fix: "You need to set the `exist_ok` parameter to **True**.
+The correct call using pathlib's method is:
+`target_dir.mkdir(parents=True, exist_ok=True)`
+This ensures the script runs without error whether the folder exists or not."
+
+# --- Debugging Session 2: Deleting Temporary Files ---
+Issue: I realized some partial downloads were being moved into my 'Miscellaneous' folder, making cleanup difficult.
+
+Prompt: "How can I check a file's extension to see if it's a temporary file like .tmp, .crdownload, or .part, and delete it immediately before trying to categorize it?"
+
+Kiro Fix: "Define a list of temporary extensions: `TEMPORARY_EXTENSIONS = ['.tmp', '.crdownload', '.part']`. Inside your loop, check `if item.suffix.lower() in TEMPORARY_EXTENSIONS:` and use `item.unlink()` to safely delete it immediately."

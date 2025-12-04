@@ -1,0 +1,9 @@
+# --- Prompt 1: Initial Requirements ---
+Prompt: "I'm building a Python script to organize my downloads folder. I need a robust, cross-platform way to handle file paths. Should I use 'os' or 'pathlib' in Python for this? Give me the basic structure to iterate over files in the Downloads directory."
+
+Kiro Response Snippet: "Use the **pathlib** module for modern, object-oriented path handling. It's much cleaner and safer across different operating systems. You can get the Downloads path using: `from pathlib import Path; DOWNLOADS_PATH = Path.home() / 'Downloads'`"
+
+# --- Prompt 2: Feature Planning ---
+Prompt: "I need a large dictionary that maps common file extensions to category folders. Generate a Python dictionary mapping extensions like .pdf, .docx, .jpg, .zip, .exe, and .mp4 to appropriate folder names like Documents, Images, Archives, Installers, and Media."
+
+Kiro Response Snippet: "{'.pdf': 'Documents/PDFs', '.jpg': 'Images', '.zip': 'Archives', '.exe': 'Installers', '.mp4': 'Media/Videos', '.txt': 'Documents/Text', '.apk': 'Installers/APK'}"
